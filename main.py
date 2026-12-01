@@ -14,7 +14,7 @@ for i in range(32):
    ADJ[i].append((j,df,dr))
    g2=f+2*df;h2=r+2*dr
    if 0<=g2<8 and 0<=h2<8:JMP[i].append((j,h2*4+(g2-h2%2)//2))
-TT={};ND=[0];BUD=10000
+TT={};ND=[0];BUD=12000
 class AB(Exception):pass
 def mid(a,z):
  ra=a//4;fa=(a%4)*2+ra%2;rz=z//4;fz=(z%4)*2+rz%2
@@ -25,7 +25,7 @@ def ev(b,s):
  for i,p in enumerate(b):
   if p:
    n+=1;r=i//4;f=(i%4)*2+r%2
-   v=100 if p in(1,3)else 200
+   v=100 if p in(1,3)else 300
    if p==1:v+=5*r
    elif p==3:v+=5*(7-r)
    elif 2<=f<=5 and 2<=r<=5:v+=8
@@ -80,7 +80,7 @@ def qs(b,s,a,be,qd):
 def sr(b,s,d,a,be,pl):
  ND[0]+=1
  if ND[0]>BUD:raise AB
- if d<=0:return qs(b,s,a,be,8)
+ if d<=0:return qs(b,s,a,be,12)
  k=(b,s,d);e=TT.get(k);bm=None
  if e:
   sc,fl,bm=e
@@ -90,7 +90,7 @@ def sr(b,s,d,a,be,pl):
  mv=gen(b,s)
  if not mv:return-10000+pl
  if bm in mv:mv.remove(bm);mv.insert(0,bm)
- mv.sort(key=lambda m:0 if abs(m[1]//4-m[0]//4)==2 else 1)
+ mv.sort(key=lambda m:0 if abs(m[1]//4-m[0]//4)==2 else 1 if(s==0 and m[-1]//4==7)or(s==1 and m[-1]//4==0)else 2)
  best=-99999;bb=None;fl=2
  for m in mv:
   v=-sr(app(b,m),1-s,d-1,-be,-a,pl+1)
@@ -106,7 +106,7 @@ def choose(b,s,legal):
  for m in legal:opts.append((m,tuple(IX[m[i:i+2]]for i in range(0,len(m),2))))
  if len(opts)==1:return opts[0][0]
  ND[0]=0;best=opts[0][0]
- for d in range(1,11):
+ for d in range(1,12):
   try:
    a=-99999;bm=best
    for m,p in opts:
