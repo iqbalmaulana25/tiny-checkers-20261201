@@ -1,3 +1,4 @@
+# tiny checkers engine: negamax alpha-beta, transposition table, quiescence
 import json,os,sys,urllib.request as u
 E=os.environ.get("MAKEFUN_ENV_URL")or sys.exit(1)
 N="abcdefgh"
