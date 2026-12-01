@@ -15,7 +15,7 @@ for i in range(32):
    ADJ[i].append((j,df,dr))
    g2=f+2*df;h2=r+2*dr
    if 0<=g2<8 and 0<=h2<8:JMP[i].append((j,h2*4+(g2-h2%2)//2))
-TT={};ND=[0];BUD=12000
+TT={};ND=[0];BUD = 12000
 class AB(Exception):pass
 def mid(a,z):
  ra=a//4;fa=(a%4)*2+ra%2;rz=z//4;fz=(z%4)*2+rz%2
